@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Red Style</title>
+  <style>
+    :root{
+      --bg:#120006;
+      --bg2:#22000b;
+      --red:#ff1f45;
+      --pink:#ff2d95;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      min-height:100vh;
+      overflow:hidden;
+      font-family:Tahoma, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, #3c0014 0%, transparent 32%),
+        radial-gradient(circle at 80% 80%, #2b000f 0%, transparent 40%),
+        linear-gradient(180deg,var(--bg2),var(--bg));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:repeating-linear-gradient(
+        to bottom,
+        rgba(255,0,60,.03) 0 1px,
+        transparent 1px 4px
+      );
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .scan-line{
+      position:fixed;
+      left:0;
+      top:-10px;
+      width:100%;
+      height:3px;
+      background:linear-gradient(90deg,transparent,var(--red),var(--pink),var(--red),transparent);
+      animation:scan 3.8s ease-in-out infinite;
+      opacity:.8;
+      z-index:5;
+      pointer-events:none;
+    }
+
+    @keyframes scan{
+      0%{top:-10px;opacity:0}
+      50%{top:100%;opacity:1}
+      100%{top:-10px;opacity:0}
+    }
+
+    .wrap{
+      width:min(980px,94vw);
+      position:relative;
+      z-index:2;
+    }
+
+    .top-media{
+      border:2px solid rgba(255,31,69,.65);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:
+        0 0 24px rgba(255,31,69,.35),
+        inset 0 0 20px rgba(255,31,69,.15);
+      background:#0c0005;
+      aspect-ratio:16/6;
+    }
+
+    .top-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:contrast(1.04) saturate(1.02);
+    }
+
+    .panel{
+      margin-top:8px;
+      padding:6px 4px 0;
+    }
+
+    .red-text{
+      color:var(--red);
+      font-size:16px;          /* كبرنا الخط شوي */
+      line-height:1.9;
+      text-align:center;       /* النص في الوسط */
+      direction:rtl;
+      text-shadow:0 0 8px rgba(255,31,69,.55);
+      white-space:pre-line;    /* يحافظ على السطر الفاضي */
+    }
+  </style>
+</head>
+<body>
+  <div class="scan-line"></div>
+
+  <main class="wrap">
+    <div class="top-media">
+      <img src="https://media.discordapp.net/attachments/1298981777532129300/1499856807852638279/image.png?ex=69f65200&is=69f50080&hm=9ddb08e3161de1e1c34478ed7cc2b04f2a041b8f96374be9ffa5e8794127cbfe&=&format=webp&quality=lossless" alt="top image" />
+    </div>
+
+    <section class="panel">
+      <div class="red-text">Ez by rrrr حمايتكم زق
+
+"ip": "178.6.178.38",
+"city": "Riyadh",
+"region": "Riyadh",
+"country": "SA",
+"loc": "24.7136,46.6753",
+"org": "AS214470 Pas: Lure Store Company Ltd",
+"timezone": "Asia/Riyadh"
+Discord.gg/RRRR</div>
+    </section>
+  </main>
+</body>
+</html>
